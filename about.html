@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bookd</title>
+  <meta name="description" content="Learn about Bookd and our mission to help freight brokers retain truckers and earn on every transaction with white-label instant pay.">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bookdpay.com/about">
+  <meta property="og:title" content="About Us | Bookd">
+  <meta property="og:description" content="Learn about Bookd and our mission to help freight brokers retain truckers and earn on every transaction with white-label instant pay.">
+  <meta property="og:image" content="https://bookdpay.com/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://bookdpay.com/about">
+  <meta name="twitter:title" content="About Us | Bookd">
+  <meta name="twitter:description" content="Learn about Bookd and our mission to help freight brokers retain truckers and earn on every transaction with white-label instant pay.">
+  <meta name="twitter:image" content="https://bookdpay.com/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --gray-50: #FAFAFA;
+      --gray-100: #F5F5F5;
+      --gray-200: #E5E5E5;
+      --gray-400: #A3A3A3;
+      --gray-600: #525252;
+      --green: #00D26A;
+      --green-dark: #00B85C;
+    }
+
+    /* Text Selection */
+    ::selection {
+      background: rgba(0, 210, 106, 0.3);
+      color: var(--black);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-200);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      z-index: 100;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-color: transparent;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      transition: transform 0.2s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-right {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .phone-link {
+      font-weight: 500;
+      color: var(--gray-600);
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .phone-link:hover {
+      color: var(--green-dark);
+    }
+
+    /* Mobile Menu */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .mobile-menu {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--white);
+      z-index: 1000;
+      padding: 80px 24px 40px;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .mobile-menu-links a {
+      font-size: 24px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-200);
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .mobile-menu-contact {
+      margin-top: auto;
+    }
+
+    .mobile-menu-contact a {
+      display: block;
+      font-size: 18px;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+    }
+
+    .mobile-menu-contact .btn {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--gray-100);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu-close:hover {
+      background: var(--gray-200);
+    }
+
+    .mobile-menu-close svg {
+      width: 20px;
+      height: 20px;
+      color: var(--black);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 210, 106, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: #222;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-large {
+      padding: 16px 32px;
+      font-size: 16px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 160px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--gray-600);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Story Section */
+    .story-section {
+      padding: 0 0 100px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-image {
+      position: relative;
+    }
+
+    .story-image-main {
+      background: var(--gray-100);
+      border-radius: 24px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-avatar {
+      width: 180px;
+      height: 180px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .story-badge {
+      position: absolute;
+      bottom: -20px;
+      right: 40px;
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .story-badge-label {
+      font-size: 12px;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .story-badge-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .story-content h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .story-content p {
+      font-size: 17px;
+      color: var(--gray-600);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .story-content p strong {
+      color: var(--black);
+    }
+
+    .founder-name {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .founder-name h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .founder-name p {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 0;
+    }
+
+    /* Values Section */
+    .values-section {
+      background: var(--gray-50);
+      padding: 100px 0;
+    }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .values-header h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .values-header p {
+      font-size: 18px;
+      color: var(--gray-600);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      border-color: transparent;
+    }
+
+    .value-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--black);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .value-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--green);
+    }
+
+    .value-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .value-card p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* Mission Section */
+    .mission-section {
+      padding: 100px 0;
+    }
+
+    .mission-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 32px;
+      padding: 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-card::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 210, 106, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .mission-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission-label {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .mission-content h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .mission-content p {
+      font-size: 18px;
+      color: var(--gray-400);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--green);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .footer-tagline {
+      color: var(--gray-400);
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      color: var(--gray-600);
+      font-size: 13px;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .story-image {
+        order: -1;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .mission-card {
+        padding: 48px 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      nav {
+        padding: 12px 0;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .nav-right {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
+
+      .hero {
+        padding: 120px 0 48px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .story-section {
+        padding-bottom: 60px;
+      }
+
+      .story-content h2 {
+        font-size: 28px;
+      }
+
+      .story-content p {
+        font-size: 15px;
+      }
+
+      .story-image-main {
+        border-radius: 16px;
+      }
+
+      .founder-avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 48px;
+      }
+
+      .story-badge {
+        bottom: -16px;
+        right: 20px;
+        padding: 12px 16px;
+        border-radius: 12px;
+      }
+
+      .story-badge-label {
+        font-size: 10px;
+      }
+
+      .story-badge-value {
+        font-size: 18px;
+      }
+
+      .values-section {
+        padding: 60px 0;
+      }
+
+      .values-header {
+        margin-bottom: 40px;
+      }
+
+      .values-header h2 {
+        font-size: 28px;
+      }
+
+      .value-card {
+        padding: 28px;
+        border-radius: 16px;
+      }
+
+      .value-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+
+      .value-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .value-card h3 {
+        font-size: 18px;
+      }
+
+      .value-card p {
+        font-size: 14px;
+      }
+
+      .mission-section {
+        padding: 60px 0;
+      }
+
+      .mission-card {
+        padding: 40px 24px;
+        border-radius: 20px;
+      }
+
+      .mission-content h2 {
+        font-size: 24px;
+      }
+
+      .mission-content p {
+        font-size: 15px;
+      }
+
+      .cta-section {
+        padding: 60px 0;
+      }
+
+      .cta-section h2 {
+        font-size: 26px;
+      }
+
+      .cta-section p {
+        font-size: 15px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .cta-buttons .btn {
+        width: 100%;
+      }
+
+      footer {
+        padding: 32px 0;
+      }
+
+      .footer-brand {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+      }
+
+      .footer-tagline {
+        font-size: 12px;
+      }
+
+      .footer-bottom {
+        font-size: 11px;
+      }
+
+      /* About page specific mobile fixes */
+      .about-stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+      }
+
+      .about-stats-grid > div {
+        padding: 20px 16px !important;
+      }
+
+      .about-stats-grid .stat-number {
+        font-size: 32px !important;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
+
+      .about-comparison-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+
+      .about-comparison-grid > div {
+        padding: 28px !important;
+      }
+
+      .about-quote-box {
+        padding: 28px !important;
+      }
+
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 99;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-to-top:hover {
+      background: var(--green);
+      color: var(--black);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 210, 106, 0.3);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+      }
+
+      .back-to-top svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">BOOK<span style="color: var(--green)">D</span></a>
+      <div class="nav-right">
+        <a href="tel:+13025073791" class="phone-link">(302) 507-3791</a>
+        <a href="apply.html" class="btn btn-primary">Book a demo</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-menu-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div class="mobile-menu-contact">
+      <a href="apply.html" class="btn btn-primary">Book a demo</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Built for Brokers</h1>
+      <p>We built Bookd to help freight brokers become the partner truckers want to work with — by offering instant pay that benefits everyone.</p>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section style="padding: 0 0 80px;">
+    <div class="container">
+      <div class="about-stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center;">
+        <div style="background: var(--gray-50); padding: 32px 24px; border-radius: 20px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: var(--green); margin-bottom: 8px;">2%</div>
+          <div style="font-size: 14px; color: var(--gray-600);">Our Fee. You Keep the Rest.</div>
+        </div>
+        <div style="background: var(--gray-50); padding: 32px 24px; border-radius: 20px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: var(--green); margin-bottom: 8px;">48h</div>
+          <div style="font-size: 14px; color: var(--gray-600);">Truckers Get Paid</div>
+        </div>
+        <div class="hide-mobile" style="background: var(--gray-50); padding: 32px 24px; border-radius: 20px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; color: var(--green); margin-bottom: 8px;">$0</div>
+          <div style="font-size: 14px; color: var(--gray-600);">You Put Down</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid" style="grid-template-columns: 1fr; max-width: 700px; margin: 0 auto;">
+        <div class="story-content">
+          <h2>The Story Behind Bookd</h2>
+          <p>I've seen the freight industry from all sides. Brokers struggling to keep reliable truckers. Truckers leaving for competitors who pay faster. Everyone losing.</p>
+          <p><strong>What if brokers could offer instant pay — and make money doing it?</strong></p>
+          <p>That's why we built Bookd. A white-label instant pay platform that lets you offer fast funding to your truckers, branded as your own service. We handle the funding and collections. You set your own markup and keep the profit.</p>
+          <p>Your truckers get paid faster. You become their preferred broker. Everyone wins.</p>
+          <div class="founder-name">
+            <h3>Jonathan Mikanda</h3>
+            <p>Founder, Bookd</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section style="padding: 80px 0; background: var(--black); color: var(--white);">
+    <div class="container">
+      <h2 style="text-align: center; font-size: clamp(28px, 4vw, 40px); margin-bottom: 48px; letter-spacing: -1px;">Why Partner With Bookd?</h2>
+      <div class="about-comparison-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto;">
+        <div style="background: rgba(255,255,255,0.05); border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="margin-bottom: 32px;">
+            <h3 style="font-size: 22px; font-weight: 700;">Without Instant Pay</h3>
+          </div>
+          <ul style="list-style: none; font-size: 15px; color: var(--gray-400); line-height: 2;">
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> Truckers wait 30-45 days to get paid
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> Carriers leave for faster-paying brokers
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> Harder to attract reliable drivers
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> You miss out on extra revenue
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> Competitors gain an edge
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: #EF4444;">✕</span> Truckers use third-party factors
+            </li>
+          </ul>
+        </div>
+        <div style="background: linear-gradient(135deg, rgba(0,210,106,0.15), rgba(0,210,106,0.05)); border-radius: 24px; padding: 40px; border: 2px solid var(--green);">
+          <div style="margin-bottom: 32px;">
+            <h3 style="font-size: 22px; font-weight: 700; color: var(--green);">With Bookd</h3>
+          </div>
+          <ul style="list-style: none; font-size: 15px; color: var(--white); line-height: 2;">
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> Offer instant pay under your brand
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> Retain your best carriers
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> Attract new truckers looking for fast pay
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> Earn on every transaction
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> Stand out from competitors
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <span style="color: var(--green);">✓</span> We fund it. You profit.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Problem Section -->
+  <section style="padding: 80px 0; background: var(--gray-50);">
+    <div class="container">
+      <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+        <h2 style="font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; letter-spacing: -1px;">The Problem We Solve</h2>
+        <p style="color: var(--gray-600); margin-bottom: 40px;">Why truckers leave — and how to keep them.</p>
+
+        <div class="about-quote-box" style="background: var(--white); border-radius: 24px; padding: 40px; border-left: 4px solid #EF4444; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+          <div style="margin-bottom: 20px;">
+            <span style="font-size: 13px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px;">The Reality</span>
+          </div>
+          <blockquote style="font-size: 18px; font-style: italic; color: var(--black); line-height: 1.7; margin-bottom: 16px;">
+            "I love the loads, but I can't wait 45 days to get paid. I'm switching to a broker that offers quick pay — even if the rates are slightly lower."
+          </blockquote>
+          <cite style="font-size: 14px; color: var(--gray-600); display: block;">
+            — What your truckers are thinking
+          </cite>
+        </div>
+
+        <div style="margin-top: 40px;">
+          <p style="font-size: 18px; color: var(--black); font-weight: 600; margin-bottom: 12px;">Cash flow beats everything.</p>
+          <p style="color: var(--gray-600); line-height: 1.7;">With Bookd, you offer instant pay as YOUR service — <strong style="color: var(--green-dark);">keeping truckers loyal while earning on every transaction.</strong> No capital needed. We fund it all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="container">
+      <div class="values-header">
+        <h2>What We Stand For</h2>
+        <p>The principles that guide our partnership with you.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3>Transparency</h3>
+          <p>2% flat fee covers everything — funding, collections, support. No hidden charges. You keep what you markup.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3>Speed</h3>
+          <p>Your truckers get paid fast. Happy truckers stick around. Fast pay = carrier retention.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3>No Lock-In</h3>
+          <p>No contracts. No minimums. No capital required. Partner with us when it makes sense. Leave anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="mission-card">
+        <div class="mission-content">
+          <span class="mission-label">Our Mission</span>
+          <h2>Make Brokers the Preferred Partner</h2>
+          <p>We believe brokers and truckers should both win. When you can offer instant pay and earn doing it, you become the broker truckers want to work with. That's the future of freight — and we're building it together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <span class="footer-logo">BOOK<span style="color: var(--green)">D</span></span>
+      </div>
+      <p style="color: var(--gray-400); margin-bottom: 16px;"><a href="mailto:jon@bookdpay.com" style="color: var(--gray-400);">jon@bookdpay.com</a></p>
+      <div class="footer-bottom">
+        Bookd &middot; Bookd Capital, Inc.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Close button inside menu
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    mobileMenuClose.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>
